@@ -1056,7 +1056,7 @@ const SLUG={completo:'tour-completo',gmgr:'general-manager',config:'configuracio
 function setHash(id){try{history.replaceState(null,'',location.pathname+location.search+(id?'#/'+SLUG[id]:''))}catch(e){}}
 function deepId(){const m=location.hash.match(/^#\/?([\w-]+)/);return m?(Object.keys(SLUG).find(k=>SLUG[k]===m[1]&&!REG[k].soon)||null):null}
 let deepPending=null;
-function hubStart(){curPh=null;i=-1;screen('catalog');const d=deepId();if(hubEmail)d?startTour(d):picker();else{deepPending=d;gate()}}
+function hubStart(){curPh=null;i=-1;screen('catalog');const d=deepId();if(hubEmail||d==='poliza')d?startTour(d):picker();else{deepPending=d;gate()}}
 window.addEventListener('hashchange',()=>{if(!hubEmail||svOpen)return;const d=deepId();
   if(d){if(d==='completo'?!hubSeq:d!==hubTour)startTour(d)}else if(!location.hash||location.hash==='#/')picker()});
 
